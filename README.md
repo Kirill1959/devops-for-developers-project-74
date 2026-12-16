@@ -1,39 +1,59 @@
 # Упаковка в Docker Compose
 
-[![Push to Docker Hub](https://github.com/actions/workflows/push.yml/badge.svg)](https://github.com/actions/workflows/push.yml)
-[![hexlet-check](https://github.com/Kirill1959/devops-for-developers-project-74/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Kirill1959/devops-for-developers-project-74/actions)
+[![Push to Docker Hub](https://github.com)](https://github.com)
+[![hexlet-check](https://github.com)](https://github.com)
 
-Автоматизация развертывания и обновления локального окружения с помощью Docker Compose, Github Actions (CI), Makefile
+Автоматизация развертывания и обновления локального окружения с помощью Docker Compose, GitHub Actions (CI) и Makefile.
 
-Учебный проект Хекслета: https://ru.hexlet.io/programs/devops-for-developers
-Как это должно работать: https://asciinema.org/a/zVrFYtslVReMsTyqEEetdWUY5
+## Требования
 
-## Стек
+* Docker и Docker Compose v2+
+* Make
 
-- Инструменты
+## Быстрый старт (разработка)
 
-## Установка
+1. Клонируйте репозиторий и перейдите в директорию проекта:
+   ```bash
+   git clone https://github.com
+   cd devops-for-developers-project-74
+   ```
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+2. Подготовьте окружение (создаст `.env` из `.env.example`, установит зависимости и соберёт ассеты):
+   ```bash
+   make setup
+   ```
+
+3. Запустите приложение:
+   ```bash
+   make dev
+   ```
+
+4. Откройте в браузере `https://localhost` (примите самоподписной TLS-сертификат).
+
+## Тестирование
+
+Запуск тестов в изолированном окружении Docker Compose (с отдельной базой данных и автоматической очисткой томов):
 
 ```bash
-git clone https://github.com/Kirill1959/devops-for-developers-project-74.git
-cd devops-for-developers-project-74
+make test
 ```
 
-## Использование
+Для CI используется команда:
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+make ci
+```
 
----
+## Docker-образ
 
-<details>
-<summary>Автоматические тесты Хекслета</summary>
+Продакшен-образ публикуется на Docker Hub в репозиторий **`sharkas/devops-for-developers-project-74`** при каждом пуше в ветку `main`.
 
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
+Образ собирается с двумя тегами:
+* `sharkas/devops-for-developers-project-74:latest` — последняя стабильная сборка;
+* `sharkas/devops-for-developers-project-74:<commit-sha>` — тег с полным хэшем коммита Git, из которого собран образ.
 
-</details>
+Посмотреть метаданные, digest и хэш коммита конкретного образа можно командой:
 
-## О Хекслете
-
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
+```bash
+docker buildx imagetools inspect sharkas/devops-for-developers-project-74:<commit-sha>
+```
