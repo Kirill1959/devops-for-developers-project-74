@@ -1,5 +1,6 @@
 # Упаковка в Docker Compose
 
+[![Push to Docker Hub](https://github.com/actions/workflows/push.yml/badge.svg)](https://github.com/actions/workflows/push.yml)
 [![hexlet-check](https://github.com/Kirill1959/devops-for-developers-project-74/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Kirill1959/devops-for-developers-project-74/actions)
 
 Автоматизация развертывания и обновления локального окружения с помощью Docker Compose, Github Actions (CI), Makefile
